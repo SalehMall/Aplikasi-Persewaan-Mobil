@@ -1,70 +1,108 @@
-# 🚗 Aplikasi Persewaan Mobil (Car Rental System)
+# 🚗 Aplikasi Persewaan Mobil
 
-[![Laravel](https://img.shields.io/badge/Laravel-11-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
-[![Inertia.js](https://img.shields.io/badge/Inertia.js-1.0-9553E9?style=for-the-badge&logo=inertia&logoColor=white)](https://inertiajs.com)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.0-38BDF8?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com)
-
-Aplikasi Web Manajemen Persewaan Mobil 
-
-Sistem ini dirancang menggunakan arsitektur **Monolith Modern (Server-Driven SPA)** berbasis **Laravel 11, React.js (via Inertia.js), dan Tailwind CSS**, dengan fokus pada kemudahan penggunaan (*usability*), pencegahan bentrok tanggal peminjaman (*date-overlap prevention*), serta otomatisasi kalkulasi sewa.
+Aplikasi Persewaan Mobil ini dikembangkan menggunakan **Laravel 11**, **React.js (Inertia.js)**, dan **Tailwind CSS** sebagai bagian dari *Technical Assessment Test* Software Engineer / Web Developer untuk **PT Jasamedika Transmedic**.
 
 ---
 
-## 📋 Daftar Isi
-- [Fitur Utama Aplikasi](#-fitur-utama-aplikasi)
-- [Tech Stack & Library](#-tech-stack--library)
-- [Arsitektur & Skema Basis Data](#-arsitektur--skema-basis-data)
-- [Algoritma Kunci & Logika Bisnis](#-algoritma-kunci--logika-bisnis)
-- [Petunjuk Instalasi & Pengoperasian](#-petunjuk-instalasi--pengoperasian)
-- [Struktur Folder Utama](#-struktur-folder-utama)
-- [Kontak & Penulis](#-kontak--penulis)
+## 🛠️ Teknologi yang Digunakan
+
+* **Backend Framework:** Laravel 11 (PHP 8.2+)
+* **Integration Layer:** Inertia.js (Server-Driven SPA)
+* **Frontend Library:** React.js
+* **Styling Framework:** Tailwind CSS
+* **Database Management:** MySQL
+* **UI Components & Charts:** MUI X Charts (`@mui/x-charts`), React Icons (`react-icons`)
 
 ---
 
-## ✨ Fitur Utama Aplikasi
+## 🚀 Fitur Utama Aplikasi
 
-Sistem ini telah memenuhi seluruh 5 spesifikasi fungsionalitas yang dipersyaratkan:
+1. **Registrasi & Autentikasi Pengguna:**
+   * Pendaftaran akun dengan mengisi Nama Lengkap, Email, Password, Alamat Domisili, Nomor Telepon, dan Nomor SIM (unik).
+   * Login & Logout sesi pengguna yang aman.
 
-### 1. Registrasi & Autentikasi Pengguna
-- Form registrasi akun dengan input data pribadi lengkap: **Nama, Email, Alamat Domisili, Nomor Telepon/WA, dan Nomor SIM** (unik).
-- Tampilan login & register modern bergaya *Split-Screen* dengan fitur intip password (👁️).
-- Pengelolaan sesi login dan logout yang aman.
+2. **Manajemen & Data Mobil:**
+   * Menambahkan armada mobil baru (Merek, Model, Nomor Plat, Tarif/Hari) menggunakan Popup Modal.
+   * Menampilkan Master Data Mobil dalam bentuk tabel yang rapi.
 
-### 2. Manajemen & Master Data Mobil
-- **Halaman Data Mobil (`/cars-data`):** Menampilkan tabel master seluruh armada mobil terdaftar.
-- **Tambah Mobil Baru:** Formulir modal popup untuk menambahkan armada baru (Merek, Model, Nomor Plat, dan Tarif Sewa/Hari).
-- **Pencarian Fleksibel:** Pengguna dapat mencari mobil berdasarkan kata kunci Merek atau Model.
+3. **Sewa & Peminjaman Mobil:**
+   * Pencarian mobil berdasarkan Merek, Model, atau Filter Tanggal Sewa.
+   * **Verifikasi Otomatis Anti-Bentrok Tanggal:** Sistem secara otomatis memverifikasi bahwa mobil yang dipilih bebas dari jadwal sewa aktif pengguna lain.
+   * Estimasi otomatis durasi hari dan total biaya sewa sebelum konfirmasi.
 
-### 3. Peminjaman Mobil (Date-First Workflow)
-- **Halaman Sewa Mobil (`/rent-car`):** Pengguna memilih **Tanggal Mulai** & **Tanggal Selesai** sewa untuk menyaring ketersediaan armada.
-- **Verifikasi Anti-Bentrok:** Sistem memverifikasi dan hanya menampilkan armada yang **BEBAS BENTROK** pada tanggal tersebut.
-- **Kalkulator Estimasi Biaya:** Modal konfirmasi sewa menampilkan kalkulasi otomatis durasi hari dan **Total Estimasi Biaya Sewa (Rp)** sebelum transaksi dikonfirmasi.
+4. **Pengembalian Mobil & Kalkulasi Otomatis:**
+   * Pengembalian mobil cukup dengan memasukkan Nomor Plat Mobil.
+   * Verifikasi otomatis status sewa aktif milik pengguna yang sedang login.
+   * Perhitungan otomatis durasi hari sewa dan total biaya yang harus dibayar.
 
-### 4. Pengembalian Mobil & Invoice
-- **Halaman Pengembalian (`/return-car`):** Pengguna mengembalikan mobil dengan memasukkan **Nomor Plat Mobil**.
-- **Verifikasi Kepemilikan:** Sistem memverifikasi bahwa nomor plat tersebut merupakan transaksi sewa aktif milik pengguna yang sedang login.
-- **Kalkulasi Biaya Otomatis:** Menghitung durasi hari sewa dan mengalikan dengan tarif harian secara presisi.
-- **Rincian Invoice:** Menampilkan rincian *invoice* pengembalian dan memperbarui status transaksi di database menjadi `Selesai / Lunas`.
+5. **Dashboard & Grafik Statistik Real-Time:**
+   * Ringkasan informasi profil pengguna (No. SIM, Telepon, Alamat).
+   * Kartu statistik armada (Total Armada, Mobil Tersedia, Sewa Aktif Saya, Total Riwayat).
+   * **Grafik Visual Interaktif (MUI X Charts):** Tren transaksi penyewaan bulanan (Bar Chart) dan rasio status ketersediaan armada (Donut Chart).
 
-### 5. Riwayat Transaksi & Dashboard Interaktif
-- **Halaman Riwayat Sewa (`/my-rentals`):** Menampilkan seluruh rekam jejak penyewaan dalam format tabel data rapi dengan status badge berpenanda warna (`Sedang Disewa` [Kuning] vs `Selesai` [Hijau]).
-- **Interactive Dashboard (`/dashboard`):** Dilengkapi kartu statistik ringkasan dan **MUI X Charts** (Bar Chart tren sewa bulanan real-time & Pie Chart rasio ketersediaan armada).
+6. **Landing Page Publik:**
+   * Halaman utama publik yang menampilkan informasi rental, keunggulan layanan, auto-slider hero section, dan katalog 5 mobil teratas.
 
 ---
 
-## 🛠️ Tech Stack & Library
+## 🗄️ Database
 
-### Backend
-- **Laravel 11.x:** Framework PHP utama.
-- **Eloquent ORM:** Pengelolaan relasi basis data.
-- **Carbon:** Manipulasi tanggal dan kalkulasi durasi sewa.
+Dump file database MySQL aplikasi ini telah disimpan di dalam folder proyek pada lokasi:
+`database/db_rental_mobil.sql`
 
-### Frontend
-- **React.js 18.x:** Single Page Application UI.
-- **Inertia.js 1.x:** Adapter penghubung Laravel & React tanpa REST API terpisah.
-- **Tailwind CSS 3.x:** Framework styling antarmuka.
-- **React Icons (`react-icons/hi2` & `react-icons/fa6`):** Library ikon vektor SVG.
-- **MUI X Charts (`@mui/x-charts`):** Library grafik visualisasi data interaktif.
+---
 
+## 💻 Cara Menjalankan & Menggunakan Sistem
+
+### 1. Prasyarat
+Pastikan komputer Anda telah terinstall:
+* PHP >= 8.2 & Composer
+* Node.js >= 18.x & NPM
+* MySQL Database (Laragon / XAMPP)
+
+### 2. Langkah Instalasi
+
+1. **Kloning Repositori:**
+   git clone https://github.com/SalehMall/Aplikasi-Persewaan-Mobil.git
+   cd Aplikasi-Persewaan-Mobil
+
+2. **Install Dependency Backend & Frontend:**
+   composer install
+   npm install
+
+3. **Setup File Environment (.env):**
+   Salin file `.env.example` menjadi `.env`:
+   cp .env.example .env
+   
+   Atur konfigurasi database di file `.env`:
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=db_rental_mobil
+   DB_USERNAME=root
+   DB_PASSWORD=
+   SESSION_DRIVER=file
+
+4. **Generate Application Key:**
+   php artisan key:generate
+
+5. **Import Database:**
+   * Buat database baru bernama `db_rental_mobil` di MySQL / phpMyAdmin.
+   * Import file `database/db_rental_mobil.sql` ke dalam database tersebut.
+   * Atau jalankan via migration & seeder:
+     php artisan migrate:fresh --seeder=CarSeeder
+
+6. **Jalankan Aplikasi:**
+   Buka 2 terminal terpisah:
+   * Terminal 1 (Backend): php artisan serve
+   * Terminal 2 (Frontend): npm run dev
+
+7. **Akses di Browser:**
+   Buka browser dan navigasi ke: http://127.0.0.1:8000
+
+---
+
+## 📝 Lisensi & Hak Cipta
+
+Dikembangkan untuk **PT Jasamedika Transmedic Technical Assessment Test**.  
+© 2026 **SalehMall**. All rights reserved.
