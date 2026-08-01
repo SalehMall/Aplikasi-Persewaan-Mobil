@@ -4,7 +4,7 @@ Aplikasi Persewaan Mobil ini dikembangkan menggunakan **Laravel 12**, **React.js
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+##  Teknologi yang Digunakan
 
 * **Backend Framework:** Laravel 12 (PHP 8.2+)
 * **Integration Layer:** Inertia.js (Server-Driven SPA)
@@ -15,7 +15,7 @@ Aplikasi Persewaan Mobil ini dikembangkan menggunakan **Laravel 12**, **React.js
 
 ---
 
-## 🚀 Fitur Utama Aplikasi
+##  Fitur Utama Aplikasi
 
 1. **Registrasi & Autentikasi Pengguna:**
    * Pendaftaran akun dengan mengisi Nama Lengkap, Email, Password, Alamat Domisili, Nomor Telepon, dan Nomor SIM (unik).
@@ -45,14 +45,14 @@ Aplikasi Persewaan Mobil ini dikembangkan menggunakan **Laravel 12**, **React.js
 
 ---
 
-## 🗄️ Database
+##  Database
 
 Dump file database MySQL aplikasi ini telah disimpan di dalam folder proyek pada lokasi:
 `database/db_rental_mobil.sql`
 
 ---
 
-## 💻 Cara Menjalankan & Menggunakan Sistem
+##  Cara Menjalankan & Menggunakan Sistem
 
 ### 1. Prasyarat
 Pastikan komputer Anda telah terinstall:
@@ -102,6 +102,6 @@ Pastikan komputer Anda telah terinstall:
 
 ---
 
-## 📝 Lisensi & Hak Cipta
+##  Lisensi & Hak Cipta
 
 © 2026 **SalehMall**. All rights reserved.
