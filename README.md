@@ -1,12 +1,12 @@
-# 🚗 Aplikasi Persewaan Mobil
+# Aplikasi Persewaan Mobil
 
-Aplikasi Persewaan Mobil ini dikembangkan menggunakan **Laravel 11**, **React.js (Inertia.js)**, dan **Tailwind CSS** sebagai bagian dari *Technical Assessment Test* Software Engineer / Web Developer untuk **PT Jasamedika Transmedic**.
+Aplikasi Persewaan Mobil ini dikembangkan menggunakan **Laravel 12**, **React.js (Inertia.js)**, dan **Tailwind CSS**.
 
 ---
 
 ## 🛠️ Teknologi yang Digunakan
 
-* **Backend Framework:** Laravel 11 (PHP 8.2+)
+* **Backend Framework:** Laravel 12 (PHP 8.2+)
 * **Integration Layer:** Inertia.js (Server-Driven SPA)
 * **Frontend Library:** React.js
 * **Styling Framework:** Tailwind CSS
@@ -104,5 +104,4 @@ Pastikan komputer Anda telah terinstall:
 
 ## 📝 Lisensi & Hak Cipta
 
-Dikembangkan untuk **PT Jasamedika Transmedic Technical Assessment Test**.  
 © 2026 **SalehMall**. All rights reserved.
